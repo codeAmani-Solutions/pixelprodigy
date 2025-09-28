@@ -3,417 +3,423 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pixel Prodigy - Visual Content for Follower Growth</title>
+    <title>codeAmani Solutions | High-End Dynamic Templates</title>
     <!-- Load Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Configure Tailwind for a modern, dark aesthetic -->
+    <!-- Configure Tailwind for custom colors and fonts -->
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
-                        'charcoal': '#1E1E1E',
-                        'dark-bg': '#121212',
-                        'accent': '#3B82F6', // Electric Blue for accent
-                        'accent-light': '#60A5FA',
+                        'charcoal': '#1C1C1E',
+                        'neon-cyan': '#00F0FF',
+                        'electric-blue': '#4060FF',
                     },
                     fontFamily: {
                         sans: ['Inter', 'sans-serif'],
                     },
-                }
+                    keyframes: {
+                        'glow': {
+                            '0%, 100%': { 'text-shadow': '0 0 5px rgba(0, 240, 255, 0.5)' },
+                            '50%': { 'text-shadow': '0 0 15px rgba(0, 240, 255, 0.8), 0 0 25px rgba(0, 240, 255, 0.6)' },
+                        }
+                    },
+                    animation: {
+                        'text-glow': 'glow 3s ease-in-out infinite',
+                    }
+                },
             }
         }
     </script>
     <style>
-        /* Custom styles for the dark mode and professional look */
+        /* Base styling for a dark, high-contrast look */
         body {
+            background-color: #0d0d0d;
             font-family: 'Inter', sans-serif;
-            background-color: theme('colors.dark-bg');
-            color: theme('colors.gray.100');
-            min-height: 100vh;
+            color: #E0E0E0;
+            line-height: 1.6;
         }
-        .before-after-container {
-            position: relative;
-            overflow: hidden;
-            border-radius: 0.75rem; /* rounded-xl */
-            cursor: pointer;
+
+        /* Subtle 3D card effect for the templates */
+        .template-card {
+            transition: transform 0.4s ease-out, box-shadow 0.4s ease-out;
+            transform-style: preserve-3d;
+            perspective: 1000px;
         }
-        .before-image {
-            filter: grayscale(100%);
-            transition: filter 0.5s ease;
+
+        .template-card:hover {
+            transform: translateY(-10px) rotateX(2deg) rotateY(2deg);
+            box-shadow: 0 20px 40px rgba(0, 240, 255, 0.25), 0 0 10px rgba(0, 240, 255, 0.5);
         }
-        .before-after-container:hover .before-image {
-            filter: grayscale(0%);
+        
+        /* Custom gradient for the hero title */
+        .hero-gradient-text {
+            background-image: linear-gradient(90deg, #00F0FF 0%, #4060FF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
         }
-        .package-card {
-            box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.2), 0 4px 6px -2px rgba(59, 130, 246, 0.1);
-            transition: transform 0.3s, box-shadow 0.3s;
+
+        /* Utility class to detect if element is in viewport for dynamic loading */
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1s ease-out, transform 1s ease-out;
         }
-        .package-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 20px 25px -5px rgba(59, 130, 246, 0.4), 0 10px 10px -5px rgba(59, 130, 246, 0.2);
-        }
-        /* Style for the Best Value highlight */
-        .best-value {
-            position: relative;
-            overflow: hidden;
-            border: 3px solid theme('colors.accent');
-        }
-        .best-value::before {
-            content: 'BEST VALUE';
-            position: absolute;
-            top: 10px;
-            right: -30px;
-            padding: 2px 30px;
-            background-color: theme('colors.accent');
-            color: theme('colors.charcoal');
-            font-weight: bold;
-            font-size: 0.75rem;
-            transform: rotate(45deg);
+
+        .reveal-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
         }
     </style>
 </head>
-<body class="bg-dark-bg text-gray-100 font-sans antialiased">
+<body class="antialiased">
 
-    <!-- Header & Navigation -->
-    <header class="sticky top-0 bg-dark-bg/90 backdrop-blur-sm z-50 shadow-lg shadow-gray-900/50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
-            <a href="#" class="text-2xl font-extrabold text-accent-light tracking-wide">
-                Pixel Prodigy
+    <!-- Sticky Header Navigation -->
+    <header class="sticky top-0 z-50 bg-charcoal/95 backdrop-blur-md shadow-lg border-b border-neon-cyan/20">
+        <nav class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Logo/Brand Name -->
+            <a href="#hero" class="text-3xl font-extrabold hero-gradient-text tracking-tight hover:opacity-80 transition">codeAmani</a>
+
+            <!-- Navigation Links -->
+            <div class="space-x-8 hidden md:flex">
+                <a href="#solutions" class="text-white/70 hover:text-neon-cyan transition duration-300 font-medium tracking-wider">Solutions</a>
+                <a href="#templates" class="text-white/70 hover:text-neon-cyan transition duration-300 font-medium tracking-wider">Templates</a>
+                <a href="#contact" class="text-white/70 hover:text-neon-cyan transition duration-300 font-medium tracking-wider">Connect</a>
+            </div>
+
+            <!-- CTA Button -->
+            <a href="#templates" class="bg-electric-blue hover:bg-neon-cyan hover:text-charcoal text-white font-bold py-2 px-6 rounded-full transition duration-300 shadow-xl">
+                Explore The Future
             </a>
-            <nav class="hidden md:flex space-x-8">
-                <a href="#packages" class="hover:text-accent transition duration-150">Packages</a>
-                <a href="#portfolio" class="hover:text-accent transition duration-150">Portfolio</a>
-                <a href="#booking-form" class="hover:text-accent transition duration-150">Book Now</a>
-            </nav>
-            <a href="#booking-form" class="md:hidden p-2 rounded-lg bg-accent text-charcoal font-bold hover:bg-accent-light transition duration-150">Book</a>
-        </div>
+        </nav>
     </header>
 
-    <main class="py-12">
+    <main class="relative">
         
-        <!-- 1. Hero Section -->
-        <section id="hero" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center pb-20">
-            <h1 class="text-4xl sm:text-6xl font-extrabold leading-tight mb-4 tracking-tighter">
-                Visual Content <span class="text-accent">Engineered</span> for Follower Growth
-            </h1>
-            <p class="text-lg sm:text-xl text-gray-400 mb-10 max-w-3xl mx-auto">
-                Stop the scroll and start growing. We turn your raw photos and videos into high-engagement assets optimized for social media algorithms.
-            </p>
+        <!-- 1. HERO SECTION - Breathtaking Introduction -->
+        <section id="hero" class="relative min-h-screen flex items-center justify-center text-center p-6 pt-24 overflow-hidden">
+            <!-- Background particle effect (simulated via CSS/Tailwind gradients) -->
+            <div class="absolute inset-0 bg-charcoal opacity-90"></div>
+            <div class="absolute inset-0 z-0 opacity-10" style="background-image: radial-gradient(circle at 50% 50%, #4060FF 0%, transparent 40%), radial-gradient(circle at 10% 90%, #00F0FF 0%, transparent 50%); background-size: cover;"></div>
 
-            <!-- Before & After Placeholder -->
-            <div class="before-after-container max-w-4xl mx-auto mb-12 shadow-2xl shadow-accent/20">
-                <!-- Use two images with similar dimensions for a visual comparison effect -->
-                <img src="https://placehold.co/1200x600/121212/8B8B8B?text=BEFORE+Raw+Photo" 
-                     alt="Before Image" class="w-full before-image object-cover h-full">
-                <div class="absolute inset-0 flex items-center justify-center bg-black bg-opacity-30 opacity-0 hover:opacity-100 transition duration-300">
-                    <span class="text-3xl font-bold border-2 border-white p-4 rounded-full">See The Transformation</span>
-                </div>
-            </div>
-            
-            <a href="#packages" class="inline-block py-4 px-10 bg-accent text-charcoal font-bold text-xl rounded-xl hover:bg-accent-light ring-4 ring-accent-light/50 transition duration-300 shadow-xl shadow-accent/40">
-                Book Your Edit Now
-            </a>
-        </section>
 
-        <!-- 2. Value Proposition & Social Proof -->
-        <section id="mission" class="bg-charcoal py-16">
-            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                <h2 class="text-3xl font-bold mb-4 text-accent-light">Your Secret Weapon for Social Success</h2>
-                <p class="text-xl text-gray-300 mb-8 max-w-4xl mx-auto">
-                    We don't just retouch photos; we optimize your content for the social algorithm, adjusting tones, crops, and contrast to **maximize views and engagement**, turning casual viewers into loyal followers.
+            <div class="max-w-5xl z-10 space-y-8 reveal-on-scroll">
+                <h1 class="text-6xl sm:text-7xl lg:text-9xl font-extrabold tracking-tighter leading-none animate-text-glow">
+                    <span class="hero-gradient-text">LUXURY</span> DIGITAL DESIGN
+                </h1>
+                <p class="text-xl sm:text-2xl text-white/90 max-w-3xl mx-auto font-light">
+                    codeAmani is the market leader in high-tech, dynamic templates for brands demanding **top-notch** digital presence and **solution-focused** architecture.
                 </p>
-
-                <!-- Dynamic Social Proof Counter -->
-                <div class="p-6 bg-gray-800 rounded-xl inline-block shadow-inner shadow-gray-700">
-                    <p class="text-2xl font-semibold text-gray-100">
-                        Join over <span id="user-counter" class="text-4xl font-extrabold text-accent">0</span> creators who have used our visuals to grow their audience.
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <!-- 3. Packages & Pricing -->
-        <section id="packages" class="py-20">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <h2 class="text-4xl font-extrabold text-center mb-12">Our High-Impact Packages</h2>
-                
-                <div class="grid md:grid-cols-3 gap-8">
-                    
-                    <!-- Package 1: Starter Spark -->
-                    <div class="package-card p-6 bg-charcoal rounded-xl shadow-lg flex flex-col justify-between">
-                        <div>
-                            <h3 class="text-2xl font-bold mb-2 text-accent">The Starter Spark</h3>
-                            <p class="text-gray-400 mb-4">Perfect for testing the service or a small, impactful carousel post.</p>
-                            <div class="text-5xl font-extrabold text-gray-50 mb-6">$20</div>
-                            <ul class="space-y-3 text-lg text-gray-300">
-                                <li class="flex items-center"><svg class="w-5 h-5 mr-2 text-accent" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg> 4 Professionally Retouched Images</li>
-                                <li class="flex items-center"><svg class="w-5 h-5 mr-2 text-accent" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg> Basic Color Grading</li>
-                                <li class="flex items-center"><svg class="w-5 h-5 mr-2 text-accent" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg> High-Resolution Delivery</li>
-                            </ul>
-                        </div>
-                        <button class="mt-8 w-full py-3 bg-accent text-charcoal font-semibold rounded-lg hover:bg-accent-light transition duration-150" onclick="selectPackage('Starter Spark', '$20')">
-                            Select & Pay
-                        </button>
-                    </div>
-
-                    <!-- Package 2: Engagement Engine (Best Value) -->
-                    <div class="package-card best-value p-8 bg-gray-800 rounded-xl shadow-2xl flex flex-col justify-between transform scale-105">
-                        <div>
-                            <h3 class="text-3xl font-bold mb-3 text-accent-light">The Engagement Engine</h3>
-                            <p class="text-gray-300 mb-6">The best value for a cohesive, high-quality brand aesthetic on your feed.</p>
-                            <div class="text-6xl font-extrabold text-white mb-8">$50</div>
-                            <ul class="space-y-4 text-xl text-gray-200">
-                                <li class="flex items-center"><svg class="w-6 h-6 mr-2 text-accent-light" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg> **20** Professionally Retouched Images</li>
-                                <li class="flex items-center"><svg class="w-6 h-6 mr-2 text-accent-light" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg> Advanced Skin & Background Cleanup</li>
-                                <li class="flex items-center"><svg class="w-6 h-6 mr-2 text-accent-light" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg> Social Media Optimization (Crops & Sizes)</li>
-                            </ul>
-                        </div>
-                        <button class="mt-10 w-full py-4 bg-accent text-charcoal font-extrabold text-lg rounded-xl hover:bg-accent transition duration-150 ring-4 ring-accent-light/50" onclick="selectPackage('Engagement Engine', '$50')">
-                            Select & Pay
-                        </button>
-                    </div>
-
-                    <!-- Package 3: Feed Refresher -->
-                    <div class="package-card p-6 bg-charcoal rounded-xl shadow-lg flex flex-col justify-between">
-                        <div>
-                            <h3 class="text-2xl font-bold mb-2 text-accent">The Feed Refresher</h3>
-                            <p class="text-gray-400 mb-4">Enough content for a full week of consistent posting or a dedicated campaign.</p>
-                            <div class="text-5xl font-extrabold text-gray-50 mb-6">$35</div>
-                            <ul class="space-y-3 text-lg text-gray-300">
-                                <li class="flex items-center"><svg class="w-5 h-5 mr-2 text-accent" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg> 8 Professionally Retouched Images</li>
-                                <li class="flex items-center"><svg class="w-5 h-5 mr-2 text-accent" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg> Standard Retouching</li>
-                                <li class="flex items-center"><svg class="w-5 h-5 mr-2 text-accent" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg> High-Resolution Delivery</li>
-                            </ul>
-                        </div>
-                        <button class="mt-8 w-full py-3 bg-accent text-charcoal font-semibold rounded-lg hover:bg-accent-light transition duration-150" onclick="selectPackage('Feed Refresher', '$35')">
-                            Select & Pay
-                        </button>
-                    </div>
-
-                </div>
-
-                <!-- Custom Campaign Option -->
-                <div class="mt-12 text-center p-6 bg-gray-800 rounded-xl max-w-2xl mx-auto shadow-xl">
-                    <h3 class="text-2xl font-bold text-white mb-3">Custom Campaign & Video</h3>
-                    <p class="text-gray-400 mb-6">Need a high-volume order, a specialized video edit, or ongoing support? Let's discuss a tailored plan.</p>
-                    <a href="#booking-form" class="inline-block py-3 px-8 bg-gray-600 text-white font-semibold rounded-lg hover:bg-gray-500 transition duration-150" onclick="selectPackage('Custom Campaign', 'Inquire')">
-                        Inquire About Custom
+                <div class="pt-6">
+                    <a href="#templates" class="inline-block bg-neon-cyan text-charcoal text-lg font-bold py-3 px-10 rounded-full transition duration-500 transform hover:scale-105 shadow-2xl shadow-neon-cyan/40">
+                        View Our Signature Collections
                     </a>
                 </div>
             </div>
         </section>
 
-        <!-- 4. Portfolio Section -->
-        <section id="portfolio" class="py-20 bg-charcoal">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <h2 class="text-4xl font-extrabold text-center mb-12">The Proof is in the Pixels</h2>
-                <p class="text-center text-lg text-gray-400 mb-10">Hover or tap on an image to see the drastic before & after transformation.</p>
+        <!-- 2. SOLUTIONS SECTION - Focused on Top-Notch Technology & Results -->
+        <section id="solutions" class="py-24 bg-charcoal reveal-on-scroll">
+            <div class="max-w-7xl mx-auto px-6">
+                <h2 class="text-5xl font-extrabold text-center mb-4 hero-gradient-text">
+                    The codeAmani Advantage
+                </h2>
+                <p class="text-center text-lg text-white/70 mb-16 max-w-3xl mx-auto">
+                    We fuse **high-tech functionality** with **uncompromising aesthetics** to deliver immediate, measurable business results.
+                </p>
 
-                <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
-                    <!-- Portfolio Item 1 -->
-                    <div class="before-after-container group" onclick="openModal('https://placehold.co/800x800/222/FFF?text=BEFORE+Raw+Shot+1', 'https://placehold.co/800x800/3B82F6/FFF?text=AFTER+Prodigy+Edit+1')">
-                        <img src="https://placehold.co/600x600/121212/8B8B8B?text=CLICK+TO+VIEW+EDIT" 
-                             alt="Portfolio 1" class="w-full h-full object-cover rounded-xl before-image">
+                <div class="grid md:grid-cols-3 gap-10">
+                    <!-- Feature 1: High Tech Architecture -->
+                    <div class="p-8 bg-gray-800 rounded-xl border border-neon-cyan/30 shadow-2xl reveal-on-scroll">
+                        <div class="text-4xl text-neon-cyan mb-4">
+                            <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1l-.75-3M3 17h18M5 17h14l-1.5 5H6.5L5 17zM12 4v12m0-12l3-3m-3 3L9 1"></path></svg>
+                        </div>
+                        <h3 class="text-2xl font-semibold text-white mb-3">High Tech Architecture</h3>
+                        <p class="text-white/70">Built on modern, dynamic frameworks (like this one) ensuring blazing fast performance and SEO superiority. Purely optimized code.</p>
                     </div>
-                    <!-- Portfolio Item 2 -->
-                    <div class="before-after-container group" onclick="openModal('https://placehold.co/800x800/222/FFF?text=BEFORE+Raw+Shot+2', 'https://placehold.co/800x800/3B82F6/FFF?text=AFTER+Prodigy+Edit+2')">
-                        <img src="https://placehold.co/600x600/121212/8B8B8B?text=CLICK+TO+VIEW+EDIT" 
-                             alt="Portfolio 2" class="w-full h-full object-cover rounded-xl before-image">
+
+                    <!-- Feature 2: Luxury Aesthetics -->
+                    <div class="p-8 bg-gray-800 rounded-xl border border-neon-cyan/30 shadow-2xl reveal-on-scroll" style="transition-delay: 0.2s;">
+                        <div class="text-4xl text-neon-cyan mb-4">
+                            <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c1.657 0 3 .895 3 2s-1.343 2-3 2v5m0 0a2 2 0 100-4 2 2 0 000 4zm-7-9l2-2h10l2 2-7 7-7-7z"></path></svg>
+                        </div>
+                        <h3 class="text-2xl font-semibold text-white mb-3">Luxury Aesthetics</h3>
+                        <p class="text-white/70">Every template is a masterpiece, using sophisticated palettes, premium typography, and captivating visual storytelling.</p>
                     </div>
-                    <!-- Portfolio Item 3 -->
-                    <div class="before-after-container group" onclick="openModal('https://placehold.co/800x800/222/FFF?text=BEFORE+Raw+Shot+3', 'https://placehold.co/800x800/3B82F6/FFF?text=AFTER+Prodigy+Edit+3')">
-                        <img src="https://placehold.co/600x600/121212/8B8B8B?text=CLICK+TO+VIEW+EDIT" 
-                             alt="Portfolio 3" class="w-full h-full object-cover rounded-xl before-image">
-                    </div>
-                    <!-- Portfolio Item 4 -->
-                    <div class="before-after-container group" onclick="openModal('https://placehold.co/800x800/222/FFF?text=BEFORE+Raw+Shot+4', 'https://placehold.co/800x800/3B82F6/FFF?text=AFTER+Prodigy+Edit+4')">
-                        <img src="https://placehold.co/600x600/121212/8B8B8B?text=CLICK+TO+VIEW+EDIT" 
-                             alt="Portfolio 4" class="w-full h-full object-cover rounded-xl before-image">
-                    </div>
-                    <!-- Portfolio Item 5 -->
-                    <div class="before-after-container group" onclick="openModal('https://placehold.co/800x800/222/FFF?text=BEFORE+Raw+Shot+5', 'https://placehold.co/800x800/3B82F6/FFF?text=AFTER+Prodigy+Edit+5')">
-                        <img src="https://placehold.co/600x600/121212/8B8B8B?text=CLICK+TO+VIEW+EDIT" 
-                             alt="Portfolio 5" class="w-full h-full object-cover rounded-xl before-image">
-                    </div>
-                    <!-- Portfolio Item 6 -->
-                    <div class="before-after-container group" onclick="openModal('https://placehold.co/800x800/222/FFF?text=BEFORE+Raw+Shot+6', 'https://placehold.co/800x800/3B82F6/FFF?text=AFTER+Prodigy+Edit+6')">
-                        <img src="https://placehold.co/600x600/121212/8B8B8B?text=CLICK+TO+VIEW+EDIT" 
-                             alt="Portfolio 6" class="w-full h-full object-cover rounded-xl before-image">
+
+                    <!-- Feature 3: Solution-Focused -->
+                    <div class="p-8 bg-gray-800 rounded-xl border border-neon-cyan/30 shadow-2xl reveal-on-scroll" style="transition-delay: 0.4s;">
+                        <div class="text-4xl text-neon-cyan mb-4">
+                            <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        </div>
+                        <h3 class="text-2xl font-semibold text-white mb-3">Solution-Focused</h3>
+                        <p class="text-white/70">Templates are pre-optimized to convert, capture data, and streamline your brand's specific business objective from day one.</p>
                     </div>
                 </div>
             </div>
         </section>
-        
-        <!-- Before & After Modal -->
-        <div id="image-modal" class="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center p-4 z-[100] hidden" onclick="closeModal()">
-            <div class="bg-charcoal p-6 rounded-xl max-w-5xl w-full" onclick="event.stopPropagation()">
-                <h3 class="text-2xl font-bold mb-4 text-accent-light">Before & After Comparison</h3>
-                <div class="grid md:grid-cols-2 gap-4">
-                    <div class="text-center">
-                        <img id="modal-before" src="" alt="Before Image" class="w-full h-auto rounded-lg mb-2">
-                        <p class="text-gray-400">BEFORE (Raw)</p>
+
+        <!-- 3. TEMPLATE SHOWCASE SECTION - Dynamic Preview -->
+        <section id="templates" class="py-24 bg-gray-900 reveal-on-scroll">
+            <div class="max-w-7xl mx-auto px-6">
+                <h2 class="text-5xl font-extrabold text-center mb-4 text-neon-cyan">
+                    The Collection
+                </h2>
+                <p class="text-center text-lg text-white/70 mb-16 max-w-3xl mx-auto">
+                    Preview a selection of our most dynamic and exclusive ready-to-use templates, built for market leaders.
+                </p>
+
+                <!-- Template Grid -->
+                <div class="grid md:grid-cols-3 gap-12">
+                    <!-- Template 1: Nebula Portfolio (Unchanged) -->
+                    <div class="template-card bg-charcoal rounded-xl overflow-hidden shadow-2xl reveal-on-scroll">
+                        <!-- Placeholder Image (Use a dark, modern look) -->
+                        <div class="p-8 bg-gray-800 rounded-t-xl h-64 flex flex-col justify-end" 
+                             style="background-image: url('https://placehold.co/800x400/1e293b/a5b4fc?text=Nebula+Portfolio'); background-size: cover; background-position: center;">
+                            <span class="text-white text-xs font-mono bg-black/50 p-1 rounded-sm">DYNAMIC, ANIMATED</span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-2xl font-bold text-white mb-2">Nebula Portfolio</h3>
+                            <p class="text-white/60 mb-4">The ultimate dark-mode portfolio for high-value creative professionals.</p>
+                            <a href="#" class="text-neon-cyan hover:text-electric-blue font-semibold flex items-center transition">
+                                View Details 
+                                <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                            </a>
+                        </div>
                     </div>
-                    <div class="text-center">
-                        <img id="modal-after" src="" alt="After Image" class="w-full h-auto rounded-lg mb-2">
-                        <p class="text-accent font-bold">AFTER (Pixel Prodigy Edit)</p>
+
+                    <!-- Template 2: SaaS Landing Blueprint (Linked to GitHub demo) -->
+                    <div class="template-card bg-charcoal rounded-xl overflow-hidden shadow-2xl reveal-on-scroll" style="transition-delay: 0.2s;">
+                        <!-- Placeholder Image -->
+                        <div class="p-8 bg-gray-800 rounded-t-xl h-64 flex flex-col justify-end" 
+                            style="background-image: url('https://placehold.co/800x400/374151/fcd34d?text=SaaS+Blueprint'); background-size: cover; background-position: center;">
+                            <span class="text-white text-xs font-mono bg-black/50 p-1 rounded-sm">HIGH-CONVERSION, BOLD</span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-2xl font-bold text-white mb-2">SaaS Landing Blueprint</h3>
+                            <p class="text-white/60 mb-4">The premium, highly optimized landing blueprint for enterprise software solutions.</p>
+                            <!-- Updated href to the user's provided link and added target="_blank" -->
+                            <a href="https://codeamani-solutions.github.io/saas-landing-blueprint/#benefits" target="_blank" class="text-neon-cyan hover:text-electric-blue font-semibold flex items-center transition">
+                                View Live Demo 
+                                <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Template 3: Quantum E-Commerce (Unchanged) -->
+                    <div class="template-card bg-charcoal rounded-xl overflow-hidden shadow-2xl reveal-on-scroll" style="transition-delay: 0.4s;">
+                        <!-- Placeholder Image -->
+                        <div class="p-8 bg-gray-800 rounded-t-xl h-64 flex flex-col justify-end" 
+                             style="background-image: url('https://placehold.co/800x400/0f172a/93c5fd?text=Quantum+E-Commerce'); background-size: cover; background-position: center;">
+                            <span class="text-white text-xs font-mono bg-black/50 p-1 rounded-sm">MINIMALIST, FLUID</span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-2xl font-bold text-white mb-2">Quantum E-Commerce</h3>
+                            <p class="text-white/60 mb-4">Minimalist, lightning-fast design for luxury and exclusive retail brands.</p>
+                            <a href="#" class="text-neon-cyan hover:text-electric-blue font-semibold flex items-center transition">
+                                View Details 
+                                <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                            </a>
+                        </div>
                     </div>
                 </div>
-                <button onclick="closeModal()" class="mt-6 w-full py-3 bg-gray-700 text-white rounded-lg hover:bg-gray-600 transition duration-150">Close</button>
+
+                <!-- Main CTA for the template section -->
+                <div class="text-center mt-20 reveal-on-scroll" style="transition-delay: 0.6s;">
+                    <button onclick="console.log('Redirect to full template catalog')" class="inline-block bg-electric-blue text-white text-xl font-bold py-4 px-12 rounded-full transition duration-300 transform hover:scale-105 shadow-2xl shadow-electric-blue/50">
+                        See All 20+ Dynamic Templates
+                    </button>
+                </div>
+
             </div>
-        </div>
+        </section>
 
-        <!-- 5. Booking Workflow (Simplified Form) -->
-        <section id="booking-form" class="py-20">
-            <div class="max-w-xl mx-auto px-4 sm:px-6 lg:px-8 bg-charcoal p-8 rounded-xl shadow-2xl shadow-accent/20">
-                <h2 class="text-4xl font-extrabold text-center mb-6">Start Your Growth Journey</h2>
-                <p id="form-message" class="text-center text-lg mb-6 text-gray-400">Select your package and provide details below.</p>
+        <!-- 4. TRUSTED CLIENTS SECTION - Interactive Showcase (UPDATED) -->
+        <section id="trusted" class="py-24 bg-charcoal reveal-on-scroll border-t border-b border-white/5">
+            <div class="max-w-7xl mx-auto px-6">
+                <h2 class="text-4xl font-extrabold text-center mb-16 text-white">
+                    Trusted By Market Leaders
+                </h2>
 
-                <form id="bookingForm" onsubmit="handleBooking(event)">
-                    <!-- Name Field -->
-                    <div class="mb-4">
-                        <label for="name" class="block text-sm font-medium text-gray-300 mb-1">Your Full Name</label>
-                        <input type="text" id="name" name="name" required class="w-full p-3 bg-gray-800 border border-gray-700 rounded-lg focus:ring-accent focus:border-accent">
+                <div class="flex flex-wrap justify-center items-center gap-12 sm:gap-16 lg:gap-20">
+                    <!-- Client 1 -->
+                    <div class="cursor-pointer group transform hover:scale-105 transition duration-300" 
+                        onclick="showClientProductDetails('Apex Corp', 'Developed the Enterprise Data Platform Blueprint, reducing data latency by 45%.', 'text-neon-cyan')">
+                        <div class="w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center rounded-full bg-gray-800 border-2 border-neon-cyan/50 group-hover:border-electric-blue transition-colors duration-300">
+                            <span class="text-3xl sm:text-4xl font-extrabold text-white group-hover:text-neon-cyan transition-colors duration-300">A</span>
+                        </div>
+                        <p class="text-center text-sm mt-2 text-white/70 group-hover:text-white transition-colors duration-300">Apex Corp</p>
                     </div>
 
-                    <!-- Email Field -->
-                    <div class="mb-4">
-                        <label for="email" class="block text-sm font-medium text-gray-300 mb-1">Email Address</label>
-                        <input type="email" id="email" name="email" required class="w-full p-3 bg-gray-800 border border-gray-700 rounded-lg focus:ring-accent focus:border-accent">
+                    <!-- Client 2 -->
+                    <div class="cursor-pointer group transform hover:scale-105 transition duration-300" 
+                        onclick="showClientProductDetails('Zenith Retail', 'Implemented the Fluid E-commerce Checkout Flow, boosting conversion rates by 12%.', 'text-electric-blue')">
+                        <div class="w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center rounded-full bg-gray-800 border-2 border-electric-blue/50 group-hover:border-neon-cyan transition-colors duration-300">
+                            <span class="text-3xl sm:text-4xl font-extrabold text-white group-hover:text-electric-blue transition-colors duration-300">Z</span>
+                        </div>
+                        <p class="text-center text-sm mt-2 text-white/70 group-hover:text-white transition-colors duration-300">Zenith Retail</p>
                     </div>
                     
-                    <!-- Selected Package Dropdown -->
-                    <div class="mb-4">
-                        <label for="package" class="block text-sm font-medium text-gray-300 mb-1">Selected Package</label>
-                        <select id="package" name="package" required class="w-full p-3 bg-gray-800 border border-gray-700 rounded-lg focus:ring-accent focus:border-accent text-gray-100 appearance-none">
-                            <option value="" disabled selected class="text-gray-500">Choose a package</option>
-                            <option value="Starter Spark ($20)">Starter Spark ($20)</option>
-                            <option value="Feed Refresher ($35)">Feed Refresher ($35)</option>
-                            <option value="Engagement Engine ($50)">Engagement Engine ($50)</option>
-                            <option value="Custom Campaign (Inquire)">Custom Campaign (Inquire)</option>
-                        </select>
+                    <!-- Client 3 -->
+                    <div class="cursor-pointer group transform hover:scale-105 transition duration-300" 
+                        onclick="showClientProductDetails('Vortex Finance', 'Designed the Secure Investment Dashboard, integrating real-time market data API connections.', 'text-green-400')">
+                        <div class="w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center rounded-full bg-gray-800 border-2 border-green-400/50 group-hover:border-green-400 transition-colors duration-300">
+                            <span class="text-3xl sm:text-4xl font-extrabold text-white group-hover:text-green-400 transition-colors duration-300">V</span>
+                        </div>
+                        <p class="text-center text-sm mt-2 text-white/70 group-hover:text-white transition-colors duration-300">Vortex Finance</p>
+                    </div>
+                    
+                    <!-- Client 4 -->
+                    <div class="cursor-pointer group transform hover:scale-105 transition duration-300" 
+                        onclick="showClientProductDetails('Giga Media', 'Created the High-Speed Content Delivery System, improving page load times globally.', 'text-yellow-400')">
+                        <div class="w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center rounded-full bg-gray-800 border-2 border-yellow-400/50 group-hover:border-yellow-400 transition-colors duration-300">
+                            <span class="text-3xl sm:text-4xl font-extrabold text-white group-hover:text-yellow-400 transition-colors duration-300">G</span>
+                        </div>
+                        <p class="text-center text-sm mt-2 text-white/70 group-hover:text-white transition-colors duration-300">Giga Media</p>
+                    </div>
+                    
+                    <!-- Client 5: T&T SERENITY CARE (Updated to use generic 'View Live Demo' button text) -->
+                    <div class="cursor-pointer group transform hover:scale-105 transition duration-300" 
+                        onclick="showClientProductDetails('T&T SERENITY CARE', 'Designed and deployed the premium Serenity Portal template, offering a high-touch, user-friendly booking and informational platform for premium care services.', 'text-pink-400', 'https://codeamani-solutions.github.io/serenity-preview/')">
+                        <div class="w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center rounded-full bg-gray-800 border-2 border-pink-400/50 group-hover:border-pink-400 transition-colors duration-300">
+                            <span class="text-3xl sm:text-4xl font-extrabold text-white group-hover:text-pink-400 transition-colors duration-300">T</span>
+                        </div>
+                        <p class="text-center text-sm mt-2 text-white/70 group-hover:text-white transition-colors duration-300">T&T Serenity Care</p>
                     </div>
 
-                    <!-- Style Preference Dropdown -->
-                    <div class="mb-4">
-                        <label for="style" class="block text-sm font-medium text-gray-300 mb-1">Editing Style Preference</label>
-                        <select id="style" name="style" required class="w-full p-3 bg-gray-800 border border-gray-700 rounded-lg focus:ring-accent focus:border-accent text-gray-100 appearance-none">
-                            <option value="" disabled selected class="text-gray-500">Select a style</option>
-                            <option value="Vibrant/Colorful">Vibrant / Colorful</option>
-                            <option value="Moody/Dark">Moody / Dark</option>
-                            <option value="Clean/Minimal">Clean / Minimal</option>
-                            <option value="Artist's Choice">Artist's Choice (Surprise Me)</option>
-                        </select>
+                    <!-- Client 6: Pixel Prodigy (NEW: Now includes the live demo URL) -->
+                    <div class="cursor-pointer group transform hover:scale-105 transition duration-300" 
+                        onclick="showClientProductDetails('Pixel Prodigy', 'Crafted a bespoke, dynamic landing experience for their new flagship design software, focusing on breathtaking visual fidelity and load speed.', 'text-purple-400', 'https://codeamani-solutions.github.io/pixelprodigy/')">
+                        <div class="w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center rounded-full bg-gray-800 border-2 border-purple-400/50 group-hover:border-purple-400 transition-colors duration-300">
+                            <span class="text-3xl sm:text-4xl font-extrabold text-white group-hover:text-purple-400 transition-colors duration-300">P</span>
+                        </div>
+                        <p class="text-center text-sm mt-2 text-white/70 group-hover:text-white transition-colors duration-300">Pixel Prodigy</p>
                     </div>
-
-                    <!-- Notes/Instructions -->
-                    <div class="mb-6">
-                        <label for="notes" class="block text-sm font-medium text-gray-300 mb-1">Notes / Specific Instructions (150 words max)</label>
-                        <textarea id="notes" name="notes" rows="4" class="w-full p-3 bg-gray-800 border border-gray-700 rounded-lg focus:ring-accent focus:border-accent"></textarea>
-                    </div>
-
-                    <button type="submit" class="w-full py-3 bg-accent text-charcoal font-bold text-lg rounded-lg hover:bg-accent-light transition duration-150">
-                        Continue to Payment & Upload
-                    </button>
-                </form>
+                    
+                </div>
             </div>
         </section>
 
+        <!-- 5. CONTACT/FOOTER SECTION -->
+        <section id="contact" class="py-16 bg-black reveal-on-scroll">
+            <div class="max-w-7xl mx-auto px-6 text-center">
+                <h2 class="text-4xl font-extrabold text-neon-cyan mb-4">
+                    Ready to Lead Your Market?
+                </h2>
+                <p class="text-xl text-white/70 mb-8 max-w-2xl mx-auto">
+                    Connect with our team to discuss custom, enterprise-grade solutions built on the **codeAmani** architecture.
+                </p>
+                
+                <form onsubmit="event.preventDefault(); alert('Thank you for connecting with codeAmani! We will be in touch shortly.')" class="max-w-lg mx-auto space-y-4">
+                    <input type="email" placeholder="Your Professional Email" required class="w-full p-4 bg-charcoal border border-neon-cyan/50 rounded-lg text-white/80 focus:ring-2 focus:ring-neon-cyan focus:outline-none transition">
+                    <textarea placeholder="Your Vision and Project Scope" rows="3" required class="w-full p-4 bg-charcoal border border-neon-cyan/50 rounded-lg text-white/80 focus:ring-2 focus:ring-neon-cyan focus:outline-none transition"></textarea>
+                    <button type="submit" class="w-full bg-neon-cyan text-charcoal text-lg font-bold py-3 rounded-lg transition duration-300 transform hover:scale-[1.02] shadow-xl shadow-neon-cyan/30">
+                        Secure Your Digital Future
+                    </button>
+                </form>
+
+            </div>
+        </section>
     </main>
 
-    <!-- Footer -->
-    <footer class="bg-charcoal py-8 mt-12 border-t border-gray-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-400">
-            <p>&copy; 2025 Pixel Prodigy. All Rights Reserved. | Visuals Optimized for Your Growth.</p>
-            <p class="mt-2 text-sm">Inquiries: <a href="mailto:contact@pixelprodigy.com" class="text-accent hover:underline">contact@pixelprodigy.com</a></p>
-            <div class="flex justify-center space-x-4 mt-4">
-                <!-- Placeholder for social media icons (using Tailwind placeholder styling) -->
-                <a href="#" class="w-8 h-8 bg-gray-700 rounded-full flex items-center justify-center text-gray-300 hover:text-accent transition duration-150" aria-label="Instagram">IG</a>
-                <a href="#" class="w-8 h-8 bg-gray-700 rounded-full flex items-center justify-center text-gray-300 hover:text-accent transition duration-150" aria-label="TikTok">TK</a>
-                <a href="#" class="w-8 h-8 bg-gray-700 rounded-full flex items-center justify-center text-gray-300 hover:text-accent transition duration-150" aria-label="YouTube">YT</a>
-            </div>
+    <!-- Footer - Simple & Elegant -->
+    <footer class="bg-black border-t border-neon-cyan/10 py-8">
+        <div class="max-w-7xl mx-auto px-6 text-center text-sm text-white/50">
+            <p>&copy; 2025 codeAmani Solutions. All Rights Reserved. | <span class="text-neon-cyan font-semibold">Luxury. Dynamic. Solution-Focused.</span></p>
         </div>
     </footer>
 
-    <!-- JavaScript for Interactivity -->
+
     <script>
-        // --- 1. Social Proof Counter ---
-        function updateCounter() {
-            const counterElement = document.getElementById('user-counter');
-            let targetCount = 486; // The starting/target number of creators
-            let currentCount = 0;
-            const duration = 2000; // 2 seconds
-            const startTime = Date.now();
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
 
-            function step() {
-                const elapsed = Date.now() - startTime;
-                const progress = Math.min(elapsed / duration, 1);
-                currentCount = Math.floor(progress * targetCount);
-                counterElement.textContent = currentCount.toLocaleString();
-
-                if (progress < 1) {
-                    requestAnimationFrame(step);
+        // Dynamic Reveal on Scroll Logic
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                // Check if the element is currently visible in the viewport
+                if (entry.isIntersecting) {
+                    // Add the 'is-visible' class to trigger the CSS transition
+                    entry.target.classList.add('is-visible');
+                    // Stop observing once it's revealed
+                    observer.unobserve(entry.target);
                 }
-            }
-            requestAnimationFrame(step);
+            });
+        }, {
+            // Options for the Intersection Observer
+            rootMargin: '0px',
+            threshold: 0.1 // Trigger when 10% of the element is visible
+        });
+
+        // Select all elements with the 'reveal-on-scroll' class
+        document.querySelectorAll('.reveal-on-scroll').forEach(element => {
+            observer.observe(element);
+        });
+
+        // IMPORTANT: Custom alert/notification function to replace window.alert()
+        // This is used for simple messages like form success.
+        function alert(message) {
+            const container = document.createElement('div');
+            container.className = 'fixed inset-0 z-[9999] flex items-center justify-center bg-black bg-opacity-70';
+            container.innerHTML = `
+                <div class="bg-gray-900 p-8 rounded-xl max-w-sm mx-4 text-center border-2 border-neon-cyan shadow-neon-cyan/50 shadow-2xl transform scale-95 transition-all duration-300">
+                    <p class="text-xl font-semibold mb-4 text-white">${message}</p>
+                    <button class="bg-electric-blue text-white py-2 px-6 rounded-full hover:bg-neon-cyan transition duration-300 text-sm" onclick="this.closest('.fixed').remove()">
+                        Close
+                    </button>
+                </div>
+            `;
+            document.body.appendChild(container);
+
+            // Animate in
+            setTimeout(() => {
+                 container.querySelector('div').classList.remove('scale-95');
+            }, 10);
         }
 
-        // --- 2. Package Selection ---
-        function selectPackage(name, price) {
-            const packageSelect = document.getElementById('package');
-            const messageElement = document.getElementById('form-message');
+        // Function to display detailed client product information in a custom modal (UPDATED to use generic button text)
+        function showClientProductDetails(clientName, productDescription, colorClass, link = null) {
+            const container = document.createElement('div');
+            container.className = 'fixed inset-0 z-[9999] flex items-center justify-center bg-black bg-opacity-80 backdrop-blur-sm';
             
-            // Set the dropdown value
-            packageSelect.value = `${name} (${price})`;
-            
-            // Update the form message to confirm selection
-            messageElement.textContent = `You selected: ${name} at ${price}. Please complete your details to continue.`;
-            messageElement.classList.remove('text-gray-400');
-            messageElement.classList.add('text-accent-light');
+            // Generate the Live Demo button HTML only if a link is provided
+            // CHANGED: The button text is now generic ("View Live Demo") for all linked clients.
+            const liveDemoButton = link ? `
+                <a href="${link}" target="_blank" class="live-demo-btn bg-neon-cyan text-charcoal py-2 px-6 rounded-full font-bold hover:bg-electric-blue hover:text-white transition duration-300 text-sm mt-4 inline-flex items-center space-x-2">
+                    <span>View Live Demo</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4m-4-2h6m0 0l-3-3m3 3l-3 3"></path></svg>
+                </a>
+            ` : '';
 
-            // Scroll down to the form
-            document.getElementById('booking-form').scrollIntoView({ behavior: 'smooth' });
+            container.innerHTML = `
+                <div class="bg-gray-900 p-8 sm:p-12 rounded-xl max-w-lg mx-4 text-left border-2 border-neon-cyan/50 shadow-neon-cyan/50 shadow-2xl transform scale-95 transition-all duration-300 space-y-4">
+                    <h3 class="text-2xl font-extrabold text-white border-b border-electric-blue/50 pb-2">Client Solution: <span class="${colorClass}">${clientName}</span></h3>
+                    <p class="text-lg text-white/80">${productDescription}</p>
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mt-6 pt-4 border-t border-white/10">
+                        ${liveDemoButton}
+                        <button class="bg-electric-blue text-white py-2 px-6 rounded-full hover:bg-neon-cyan hover:text-charcoal transition duration-300 text-sm mt-4 sm:mt-0" onclick="this.closest('.fixed').remove()">
+                            Close
+                        </button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(container);
+
+            // Animate in
+            setTimeout(() => {
+                 container.querySelector('div').classList.remove('scale-95');
+            }, 10);
         }
-
-        // --- 3. Booking Form Submission (Simulated) ---
-        function handleBooking(event) {
-            event.preventDefault();
-            const form = event.target;
-            const formData = new FormData(form);
-            const data = Object.fromEntries(formData.entries());
-
-            // Simulate sending data and redirecting to payment/upload service
-            console.log("Booking Details Captured:", data);
-            
-            // Display success message using the form message area (instead of alert())
-            const messageElement = document.getElementById('form-message');
-            messageElement.textContent = "Success! Details captured. Redirecting you to our secure payment and file upload page...";
-            messageElement.classList.remove('text-accent-light');
-            messageElement.classList.add('text-green-400');
-            
-            form.reset();
-            
-            // In a real application, you would use:
-            // window.location.href = "YOUR_PAYMENT_GATEWAY_URL"; 
-        }
-
-        // --- 4. Before & After Modal ---
-        const modal = document.getElementById('image-modal');
-        const modalBefore = document.getElementById('modal-before');
-        const modalAfter = document.getElementById('modal-after');
-
-        function openModal(beforeSrc, afterSrc) {
-            modalBefore.src = beforeSrc;
-            modalAfter.src = afterSrc;
-            modal.classList.remove('hidden');
-        }
-
-        function closeModal() {
-            modal.classList.add('hidden');
-        }
-
-        // Initial setup on load
-        window.onload = updateCounter;
     </script>
 </body>
 </html>
